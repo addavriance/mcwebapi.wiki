@@ -9,6 +9,7 @@ MCWebAPI provides a comprehensive, async-first Python interface for controlling 
 ## Features
 
 - **Asynchronous API** - Built with `asyncio` for efficient, non-blocking operations
+- **Event System** - Subscribe to game events with decorators (`@PlayerChatEvent`, `@PlayerJoinEvent`, etc.)
 - **WebSocket Communication** - Real-time bidirectional communication with Minecraft servers
 - **Comprehensive Coverage** - Control all aspects of your Minecraft server:
   - Player management (inventory, health, position, effects)
@@ -60,9 +61,10 @@ if __name__ == "__main__":
 ## Documentation Sections
 
 ### API Reference
+- **[Event System](Event-System)** - Subscribe to game events with decorators
+- **[Player Operations](Player-Operations)** - Managing players, inventory, and effects
 - **[Block Operations](Block-Operations)** - Working with blocks and inventories
 - **[Entity Management](Entity-Management)** - Spawning and controlling entities
-- **[Player Operations](Player-Operations)** - Managing players, inventory, and effects
 - **[Level Management](Level-Management)** - Controlling world settings
 - **[Scoreboard](Scoreboard)** - Managing objectives, teams, and scores
 - **[Server Management](Server-Management)** - Server administration and monitoring

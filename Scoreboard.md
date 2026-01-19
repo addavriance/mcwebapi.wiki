@@ -5,7 +5,7 @@ The `Scoreboard` class provides methods for managing scoreboards, including obje
 ## Getting Started
 
 ```python
-scoreboard = client.scoreboard
+scoreboard = api.Scoreboard()
 ```
 
 ## Objectives
@@ -183,7 +183,7 @@ await scoreboard.createObjective(
 await scoreboard.setDisplaySlot("sidebar", "kills")
 
 # Initialize scores for online players
-server = client.server
+server = api.Server()
 players = await server.getOnlinePlayers()
 for player_name in players:
     await scoreboard.setScore("kills", player_name, 0)

@@ -6,8 +6,7 @@ The `Block` class provides methods for interacting with blocks and their invento
 
 ```python
 # Get block API for a specific level
-level = client.get_level("world")
-block = level.block
+block = api.Block(minecraft:overworld)
 ```
 
 ## Methods

@@ -8,12 +8,12 @@ This page contains practical examples for common MCWebAPI use cases.
 
 ```python
 import asyncio
-from mcwebapi import MinecraftClient
+from mcwebapi import MinecraftAPI
 
 async def main():
-    async with MinecraftClient("ws://localhost:8080") as client:
+    async with MinecraftAPI() as api:
         # Your code here
-        info = await client.server.getInfo()
+        info = await api.Server().getInfo()
         print(f"Connected to {info.version}")
 
 if __name__ == "__main__":
@@ -26,7 +26,7 @@ if __name__ == "__main__":
 
 ```python
 async def give_starting_kit(player_name: str):
-    player = client.get_player(player_name)
+    player = api.Player(player_name)
 
     # Check if player is online
     if not await player.isOnline():
@@ -58,29 +58,29 @@ await give_starting_kit("Steve")
 
 ```python
 async def heal_all_players():
-    players = await client.server.getOnlinePlayers()
+    players = await api.Server().getOnlinePlayers()
 
     for player_name in players:
-        player = client.get_player(player_name)
+        player = api.Player(player_name)
         await player.setHealth(20.0)
         await player.setFood(20)
         await player.setSaturation(5.0)
         await player.sendMessage("§aYou have been healed!")
 
-    await client.server.broadcast("§aAll players healed!")
+    await api.Server().broadcast("§aAll players healed!")
 ```
 
 ### Teleport All Players to Spawn
 
 ```python
 async def teleport_all_to_spawn():
-    players = await client.server.getOnlinePlayers()
+    players = await api.Server().getOnlinePlayers()
 
     for player_name in players:
-        player = client.get_player(player_name)
+        player = api.Player(player_name)
         await player.teleport(0.0, 64.0, 0.0)
 
-    await client.server.broadcast("§aTeleported to spawn!")
+    await api.Server().broadcast("§aTeleported to spawn!")
 ```
 
 ## World Management
@@ -89,7 +89,7 @@ async def teleport_all_to_spawn():
 
 ```python
 async def set_building_mode():
-    level = client.get_level("world")
+    level = api.Level("minecraft:overworld")
 
     # Set time to noon
     await level.setDayTime(6000)
@@ -107,7 +107,7 @@ async def set_building_mode():
 
 ```python
 async def create_platform(center_x: int, center_y: int, center_z: int, size: int):
-    level = client.get_level("world")
+    level = api.Level("minecraft:overworld")
 
     half_size = size // 2
     for x in range(center_x - half_size, center_x + half_size + 1):
@@ -123,7 +123,7 @@ await create_platform(0, 64, 0, 10)
 
 ```python
 async def custom_day_night_cycle():
-    level = client.get_level("world")
+    level = api.Level("minecraft:overworld")
 
     while True:
         # Day for 10 minutes
@@ -143,7 +143,7 @@ async def custom_day_night_cycle():
 
 ```python
 async def spawn_boss_zombie(x: float, y: float, z: float):
-    level = client.get_level("world")
+    level = api.Level("minecraft:overworld")
     entity = level.entity
 
     # Spawn zombie
@@ -156,7 +156,7 @@ async def spawn_boss_zombie(x: float, y: float, z: float):
     await entity.setInvulnerable(zombie_uuid, True)
 
     # Broadcast
-    level_obj = client.get_level("world")
+    level_obj = api.Level("minecraft:overworld")
     await level_obj.sendMessageToAll("§c§lA boss has spawned!")
 
     return zombie_uuid
@@ -168,7 +168,7 @@ boss_uuid = await spawn_boss_zombie(0.0, 64.0, 0.0)
 
 ```python
 async def clear_hostile_mobs():
-    level = client.get_level("world")
+    level = api.Level("minecraft:overworld")
     entity = level.entity
 
     hostile_mobs = [
@@ -194,7 +194,7 @@ async def clear_hostile_mobs():
 
 ```python
 async def launch_mob(mob_type: str, x: float, y: float, z: float):
-    level = client.get_level("world")
+    level = api.Level("minecraft:overworld")
     entity = level.entity
 
     # Spawn mob
@@ -216,7 +216,7 @@ await launch_mob("minecraft:cow", 0.0, 64.0, 0.0)
 
 ```python
 async def setup_pvp_game():
-    scoreboard = client.scoreboard
+    scoreboard = api.Scoreboard()
 
     # Create teams
     teams = {
@@ -248,7 +248,7 @@ await setup_pvp_game()
 
 ```python
 async def show_leaderboard(objective_name: str, top_n: int = 10):
-    scoreboard = client.scoreboard
+    scoreboard = api.Scoreboard()
 
     # Get all scores
     scores = await scoreboard.getObjectiveScores(objective_name)
@@ -262,7 +262,7 @@ async def show_leaderboard(objective_name: str, top_n: int = 10):
         print(f"{rank}. {player}: {score}")
 
     # Broadcast to server
-    level = client.get_level("world")
+    level = api.Level("minecraft:overworld")
     await level.sendMessageToAll(f"§e=== Top {top_n} - {objective_name} ===")
     for rank, (player, score) in enumerate(sorted_scores, 1):
         await level.sendMessageToAll(f"§a{rank}. {player}: §f{score}")
@@ -276,7 +276,7 @@ await show_leaderboard("kills")
 
 ```python
 async def auto_restart_timer(minutes: int):
-    server = client.server
+    server = api.Server()
 
     # Convert to seconds
     total_seconds = minutes * 60
@@ -314,8 +314,8 @@ await auto_restart_timer(10)
 ```python
 async def event_monitor():
     """Monitor various server events"""
-    server = client.server
-    level = client.get_level("world")
+    server = api.Server()
+    level = api.Level("minecraft:overworld")
     entity = level.entity
 
     previous_players = set()
@@ -329,7 +329,7 @@ async def event_monitor():
         joined = current_players - previous_players
         for player_name in joined:
             await server.broadcast(f"§a{player_name} joined the game!")
-            player = client.get_player(player_name)
+            player = api.Player(player_name)
             await player.sendMessage("§eWelcome to the server!")
 
         # Leaves
@@ -358,7 +358,7 @@ await event_monitor()
 ```python
 async def handle_custom_command(player_name: str, command: str, args: list):
     """Handle custom commands"""
-    player = client.get_player(player_name)
+    player = api.Player(player_name)
 
     if command == "heal":
         await player.setHealth(20.0)
@@ -380,7 +380,7 @@ async def handle_custom_command(player_name: str, command: str, args: list):
         await player.sendMessage("§aTeleported to spawn!")
 
     elif command == "day":
-        level = client.get_level("world")
+        level = api.Level("minecraft:overworld")
         await level.setDayTime(6000)
         await level.sendMessageToAll(f"§e{player_name} set time to day!")
 

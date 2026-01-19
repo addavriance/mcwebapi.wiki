@@ -6,7 +6,7 @@ The `Player` class provides comprehensive methods for managing players, their in
 
 ```python
 # Get player by name or UUID
-player = client.get_player("Steve")
+player = api.Player("Steve")
 ```
 
 ## Health & Food
@@ -301,7 +301,7 @@ await player.sendMessage("Buffs applied!")
 
 ```python
 # Teleport all players to spawn
-server = client.server
+server = api.S
 player_names = await server.getOnlinePlayers()
 
 for name in player_names:

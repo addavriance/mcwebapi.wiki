@@ -5,7 +5,7 @@ The `Server` class provides methods for server administration, monitoring, and p
 ## Getting Started
 
 ```python
-server = client.server
+server = api.Server()
 ```
 
 ## Server Information
@@ -197,7 +197,7 @@ async def welcome_new_players():
 
         for player_name in new_players:
             # Send welcome message
-            player = client.get_player(player_name)
+            player = api.Player(player_name)
             await player.sendMessage("§aWelcome to the server!")
 
             # Broadcast join

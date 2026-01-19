@@ -6,8 +6,7 @@ The `Entity` class provides methods for spawning, controlling, and managing enti
 
 ```python
 # Get entity API for a specific level
-level = client.get_level("world")
-entity = level.entity
+entity = api.Entity("minecraft:overworld")
 ```
 
 ## Methods

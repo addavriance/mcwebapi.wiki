@@ -33,26 +33,27 @@ pip install mcwebapi
 
 ```python
 import asyncio
-from mcwebapi import MinecraftClient
+from mcwebapi import MinecraftAPI
 
 async def main():
-    # Connect to the Minecraft server
-    async with MinecraftClient("ws://localhost:8080") as client:
-        # Get server information
-        server = client.server
+    async with MinecraftAPI(
+        host="localhost", # by default
+        port=8765, # by default
+        auth_key="your-secret-key" # by default
+    ) as api:
+        # Get server info
+        server = api.Server()
         info = await server.getInfo()
-        print(f"Server: {info.version}, Players: {info.online}/{info.max_players}")
+        print(f"Connected to {info['version']}")
 
-        # Give items to a player
-        player = client.get_player("Steve")
+        # Give items to player
+        player = api.Player("Steve")
         await player.giveItem("minecraft:diamond", 64)
         await player.sendMessage("You received 64 diamonds!")
 
-        # Spawn an entity
-        level = client.get_level("world")
-        entity = level.entity
-        result = await entity.spawn("minecraft:zombie", 0.0, 64.0, 0.0)
-        print(f"Spawned entity: {result.uuid}")
+        # Set time to day
+        level = api.Level("minecraft:overworld")
+        await level.setDayTime(6000)
 
 if __name__ == "__main__":
     asyncio.run(main())

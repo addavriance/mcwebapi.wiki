@@ -6,7 +6,7 @@ The `Level` class provides methods for managing world/dimension properties inclu
 
 ```python
 # Get level by identifier
-level = client.get_level("world")  # or "world_nether", "world_the_end"
+level = api.Level("minecraft:overworld")  # or "minecraft:the_nether", "minecraft:the_end"
 ```
 
 ## Block Operations

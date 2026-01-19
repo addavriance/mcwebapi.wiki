@@ -44,7 +44,7 @@ async def main():
         # Get server info
         server = api.Server()
         info = await server.getInfo()
-        print(f"Connected to {info['version']}")
+        print(f"Connected to {info.version}")
 
         # Give items to player
         player = api.Player("Steve")

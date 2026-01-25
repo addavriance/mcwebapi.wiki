@@ -122,6 +122,197 @@ async def on_death(event):
 - `killer` (str | None) - Name of killer, if applicable
 - `timestamp` (int) - Unix timestamp
 
+#### Player Damage
+Triggered when a player takes damage.
+
+```python
+from mcwebapi.events import PlayerDamageEvent
+
+@PlayerDamageEvent
+async def on_damage(event):
+    print(f"{event.player_name} took {event.damage_amount:.1f} damage from {event.damage_source}")
+    if event.attacker:
+        print(f"Attacked by: {event.attacker}")
+```
+
+**Event Data:**
+- `player_name` (str) - Player's username
+- `player_uuid` (str) - Player's UUID
+- `damage_amount` (float) - Amount of damage dealt
+- `damage_source` (str) - Source of damage (e.g., "fall", "mob", "fire")
+- `attacker` (str | None) - Name of attacker, if applicable
+- `position` (Position) - Location where damage occurred
+- `dimension` (str) - Dimension where damage occurred
+- `timestamp` (int) - Unix timestamp
+
+#### Player Attack Entity
+Triggered when a player attacks an entity.
+
+```python
+from mcwebapi.events import PlayerAttackEntityEvent
+
+@PlayerAttackEntityEvent
+async def on_attack(event):
+    entity_name = event.entity_type.split(":")[-1]
+    weapon_name = event.weapon.split(":")[-1]
+    print(f"{event.player_name} attacked {entity_name} with {weapon_name}")
+    print(f"Damage: {event.damage_amount:.1f}")
+```
+
+**Event Data:**
+- `player_name` (str) - Player's username
+- `player_uuid` (str) - Player's UUID
+- `entity_type` (str) - Type of entity attacked
+- `entity_uuid` (str) - Entity's UUID
+- `damage_amount` (float) - Damage dealt
+- `weapon` (str) - Weapon used (e.g., "minecraft:diamond_sword", "minecraft:hand")
+- `position` (Position) - Location of attack
+- `dimension` (str) - Dimension where attack occurred
+- `timestamp` (int) - Unix timestamp
+
+#### Player Use Item
+Triggered when a player finishes using an item (eating food, drinking potions, etc.).
+
+```python
+from mcwebapi.events import PlayerUseItemEvent
+
+@PlayerUseItemEvent
+async def on_use_item(event):
+    item_name = event.item_type.split(":")[-1]
+    print(f"{event.player_name} used {item_name}")
+```
+
+**Event Data:**
+- `player_name` (str) - Player's username
+- `player_uuid` (str) - Player's UUID
+- `item_type` (str) - Type of item used
+- `item_count` (int) - Number of items
+- `position` (Position) - Location where item was used
+- `dimension` (str) - Dimension where item was used
+- `timestamp` (int) - Unix timestamp
+
+#### Player Dimension Change
+Triggered when a player changes dimensions (Nether portal, End portal, etc.).
+
+```python
+from mcwebapi.events import PlayerDimensionChangeEvent
+
+@PlayerDimensionChangeEvent
+async def on_dimension_change(event):
+    from_dim = event.from_dimension.split(":")[-1]
+    to_dim = event.to_dimension.split(":")[-1]
+    print(f"{event.player_name} traveled from {from_dim} to {to_dim}")
+```
+
+**Event Data:**
+- `player_name` (str) - Player's username
+- `player_uuid` (str) - Player's UUID
+- `from_dimension` (str) - Origin dimension
+- `to_dimension` (str) - Destination dimension
+- `timestamp` (int) - Unix timestamp
+
+#### Player Respawn
+Triggered when a player respawns after death.
+
+```python
+from mcwebapi.events import PlayerRespawnEvent
+
+@PlayerRespawnEvent
+async def on_respawn(event):
+    spawn_type = "bed" if event.is_bed_spawn else "world spawn"
+    print(f"{event.player_name} respawned at {spawn_type}")
+```
+
+**Event Data:**
+- `player_name` (str) - Player's username
+- `player_uuid` (str) - Player's UUID
+- `position` (Position) - Respawn location
+- `dimension` (str) - Dimension where player respawned
+- `is_bed_spawn` (bool) - True if respawned at bed, False if world spawn
+- `timestamp` (int) - Unix timestamp
+
+#### Player Item Pickup
+Triggered when a player picks up an item from the ground.
+
+```python
+from mcwebapi.events import PlayerItemPickupEvent
+
+@PlayerItemPickupEvent
+async def on_pickup(event):
+    item_name = event.item_type.split(":")[-1]
+    print(f"{event.player_name} picked up {event.item_count}x {item_name}")
+```
+
+**Event Data:**
+- `player_name` (str) - Player's username
+- `player_uuid` (str) - Player's UUID
+- `item_type` (str) - Type of item picked up
+- `item_count` (int) - Number of items picked up
+- `position` (Position) - Location of pickup
+- `dimension` (str) - Dimension where pickup occurred
+- `timestamp` (int) - Unix timestamp
+
+#### Player Item Drop
+Triggered when a player drops an item.
+
+```python
+from mcwebapi.events import PlayerItemDropEvent
+
+@PlayerItemDropEvent
+async def on_drop(event):
+    item_name = event.item_type.split(":")[-1]
+    print(f"{event.player_name} dropped {event.item_count}x {item_name}")
+```
+
+**Event Data:**
+- `player_name` (str) - Player's username
+- `player_uuid` (str) - Player's UUID
+- `item_type` (str) - Type of item dropped
+- `item_count` (int) - Number of items dropped
+- `position` (Position) - Location where item was dropped
+- `dimension` (str) - Dimension where drop occurred
+- `timestamp` (int) - Unix timestamp
+
+#### Player Interact Block
+Triggered when a player right-clicks a block.
+
+```python
+from mcwebapi.events import PlayerInteractBlockEvent
+
+@PlayerInteractBlockEvent
+async def on_interact(event):
+    block_name = event.block_type.split(":")[-1]
+    print(f"{event.player_name} interacted with {block_name}")
+```
+
+**Event Data:**
+- `player_name` (str) - Player's username
+- `player_uuid` (str) - Player's UUID
+- `block_type` (str) - Type of block interacted with
+- `position` (Position) - Block location
+- `hand` (str) - Hand used ("MAIN_HAND" or "OFF_HAND")
+- `dimension` (str) - Dimension where interaction occurred
+- `timestamp` (int) - Unix timestamp
+
+#### Player Advancement
+Triggered when a player earns an advancement/achievement.
+
+```python
+from mcwebapi.events import PlayerAdvancementEvent
+
+@PlayerAdvancementEvent
+async def on_advancement(event):
+    print(f"{event.player_name} earned: {event.advancement_title}")
+```
+
+**Event Data:**
+- `player_name` (str) - Player's username
+- `player_uuid` (str) - Player's UUID
+- `advancement_id` (str) - Advancement identifier
+- `advancement_title` (str) - Display name of advancement
+- `dimension` (str) - Dimension where advancement was earned
+- `timestamp` (int) - Unix timestamp
+
 ### Block Events
 
 #### Block Break
@@ -325,6 +516,64 @@ async def on_death(event):
 - `y` (float) - Y coordinate
 - `z` (float) - Z coordinate
 
+## Practical Examples
+
+### Combat Statistics Tracker
+
+Track player combat statistics using damage and attack events:
+
+```python
+from collections import defaultdict
+from mcwebapi.events import PlayerDamageEvent, PlayerAttackEntityEvent, PlayerDeathEvent
+
+stats = defaultdict(lambda: {"damage_dealt": 0, "damage_taken": 0, "kills": 0})
+
+@PlayerDamageEvent
+async def track_damage_taken(event):
+    stats[event.player_name]["damage_taken"] += event.damage_amount
+
+@PlayerAttackEntityEvent
+async def track_damage_dealt(event):
+    stats[event.player_name]["damage_dealt"] += event.damage_amount
+
+@PlayerDeathEvent
+async def track_kills(event):
+    if event.killer:
+        stats[event.killer]["kills"] += 1
+```
+
+### Item Economy Monitor
+
+Monitor item flow in your server:
+
+```python
+from mcwebapi.events import PlayerItemPickupEvent, PlayerItemDropEvent
+
+item_flow = defaultdict(lambda: {"picked": 0, "dropped": 0})
+
+@PlayerItemPickupEvent
+async def on_pickup(event):
+    item_flow[event.item_type]["picked"] += event.item_count
+
+@PlayerItemDropEvent
+async def on_drop(event):
+    item_flow[event.item_type]["dropped"] += event.item_count
+```
+
+### Dimension Travel Logger
+
+Log player dimension changes:
+
+```python
+from mcwebapi.events import PlayerDimensionChangeEvent
+
+@PlayerDimensionChangeEvent
+async def log_travel(event):
+    from_dim = event.from_dimension.split(":")[-1]
+    to_dim = event.to_dimension.split(":")[-1]
+    print(f"[{event.timestamp}] {event.player_name}: {from_dim} -> {to_dim}")
+```
+
 ## Complete Example: Chat Bot
 
 ```python
@@ -384,14 +633,32 @@ asyncio.run(main())
 
 ## Event Types Reference
 
+### Player Events
 | Event Decorator | Event Name | Description |
 |-----------------|------------|-------------|
 | `@PlayerJoinEvent` | `player.join` | Player joins server |
 | `@PlayerQuitEvent` | `player.quit` | Player leaves server |
 | `@PlayerChatEvent` | `player.chat` | Player sends chat message |
 | `@PlayerDeathEvent` | `player.death` | Player dies |
+| `@PlayerDamageEvent` | `player.damage` | Player takes damage |
+| `@PlayerAttackEntityEvent` | `player.attack_entity` | Player attacks entity |
+| `@PlayerUseItemEvent` | `player.use_item` | Player uses item (food, potion, etc.) |
+| `@PlayerDimensionChangeEvent` | `player.dimension_change` | Player changes dimensions |
+| `@PlayerRespawnEvent` | `player.respawn` | Player respawns |
+| `@PlayerItemPickupEvent` | `player.item_pickup` | Player picks up item |
+| `@PlayerItemDropEvent` | `player.item_drop` | Player drops item |
+| `@PlayerInteractBlockEvent` | `player.interact_block` | Player right-clicks block |
+| `@PlayerAdvancementEvent` | `player.advancement` | Player earns advancement |
+
+### Block Events
+| Event Decorator | Event Name | Description |
+|-----------------|------------|-------------|
 | `@BlockBreakEvent` | `player.block_break` | Block is broken |
 | `@BlockPlaceEvent` | `player.block_place` | Block is placed |
+
+### Entity Events
+| Event Decorator | Event Name | Description |
+|-----------------|------------|-------------|
 | `@EntitySpawnEvent` | `entity.spawn` | Entity spawns |
 | `@EntityDeathEvent` | `entity.death` | Entity dies |
 
